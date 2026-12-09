@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svenska A1 Grammatik</title>
+<meta name="claude:search" content="Interaktive Lern-App für schwedische Grammatik auf Niveau A1, passend zum Lehrwerk Rivstart. Sechs Module mit Erklärungen, Mustersätzen zum Anhören und Übungen, die sofort geprüft werden, dazu ein gemischtes Training und ein 8-Wochen-Plan. Blau-gelbe Oberfläche mit Fortschrittsraster, ähnlich einem digitalen Arbeitsheft oder Sprachtrainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calm, encouraging study tool
+   IDEA a Swedish exercise notebook in flag colours: blue cover band, yellow marks for what matters
+   PICTURE the progress grid: every exercise item a cell that fills yellow when solved
+   COLOUR blue #005293 band, white paper, yellow #fecc02 accent, green/red for right/wrong; night navy
+   TYPE Figtree 800 for titles, Figtree for text
+   LAYOUT blue band with title and progress grid, tab row, one reading column of explanation and exercises; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#14212e,#e8eef4);--mute:light-dark(#566472,#9fb0c0);--blue:#005293;--band:light-dark(#005293,#0f2d4a);--yel:#fecc02;--line:light-dark(#d9e1e8,#24384c);--panel:light-dark(#f3f7fb,#122334);--ok:light-dark(#1d7a3a,#5fd27f);--okbg:light-dark(#e6f5ea,#14321f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe9e7,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:28px 0 22px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top p{margin:10px 0 0;color:#d6e4f2;max-width:40ch}
+.score{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.score b{font-size:40px;color:var(--yel);line-height:1;font-variant-numeric:tabular-nums}
+.score span{color:#d6e4f2}
+.grid{display:grid;gap:7px}
+.grow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:#d6e4f2}
+.grow button{background:none;border:0;color:inherit;text-align:left;padding:0;font-size:13px}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:13px;height:13px;border-radius:3px;background:rgba(255,255,255,.16)}
+.cell.on{background:var(--yel)}
+@media(max-width:700px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Svenska A1 – Grammatik</h1>
+   <p>Sechs Module passend zu Rivstart A1: Erklärung lesen, Sätze anhören, Übungen lösen. Dein Fortschritt bleibt in diesem Browser gespeichert.</p>
+   <div class="score"><b id="pct">0 %</b><span id="cnt">0 von 0 Aufgaben gelöst</span></div>
+  </div>
+  <div class="grid" id="grid" aria-label="Fortschritt je Modul"></div>
+ </div>
+</header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current]{color:var(--ink);border-color:var(--yel)}
+</style>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main{padding:28px 0 64px}
+main h2{font-size:clamp(28px,4vw,38px);margin-bottom:12px}
+main h3{font-size:21px;margin:30px 0 10px}
+.lead{font-size:17px;max-width:68ch}
+.lead strong,.box strong{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yel) 55%,transparent) 60%)}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.box{background:var(--panel);border-left:4px solid var(--yel);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;max-width:72ch}
+.ex{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ex li{display:flex;gap:10px;align-items:flex-start}
+.ex .sv{font-style:italic;font-weight:600}
+.ex .de{color:var(--mute)}
+.say{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--blue);display:grid;place-items:center;padding:0}
+.say svg{width:16px;height:16px}
+:root[data-theme=dark] .say,.say{color:light-dark(#005293,#8cc4ff)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+
+<style>
+.task{border:1px solid var(--line);border-radius:12px;padding:18px clamp(14px,3vw,22px);margin:16px 0;background:var(--bg)}
+.task h4{margin:0 0 12px;font-size:17px}
+.task ol{margin:0;padding-left:1.6em;display:grid;gap:9px}
+.task li{padding-left:4px}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.q input{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--bg);color:var(--ink);width:9.5em;min-height:38px}
+.q input.long{width:100%;max-width:34em}
+.q input.ok{border-color:var(--ok);background:var(--okbg)}
+.q input.bad{border-color:var(--bad);background:var(--badbg)}
+.sol{flex-basis:100%;font-size:14px;color:var(--ok);font-weight:600}
+.sol:empty{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:light-dark(#005293,#8cc4ff);border-color:var(--line)}
+.res{font-weight:600;margin-left:6px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+.plan td:first-child{white-space:nowrap}
+</style>
+<main><div class="wrap" id="view"></div></main>
+
+<style>
+.drill{max-width:640px;margin:10px auto 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.drill .hd{background:var(--band);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.drill .bd{padding:24px 20px}
+.drill .ins{color:var(--mute);font-size:14px;margin-bottom:8px}
+.drill .qq{font-size:22px;font-weight:600;margin-bottom:16px}
+.drill input{font:inherit;font-size:18px;width:100%;border:2px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.drill .fb{margin-top:12px;min-height:1.6em;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+</style>
+<footer><div class="wrap">Lernstand wird nur lokal in diesem Browser gespeichert. Die Aussprache nutzt die schwedische Stimme deines Geräts, falls vorhanden.</div></footer>
+
+<script>
+{
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const B='______';
+const M=[
+{id:1,t:'Pronomen & Präsens',h:'Modul 1 – Personalpronomen und Verben im Präsens',
+lead:'Das schwedische Präsens ist einfacher als das deutsche: <strong>Das Verb hat für alle Personen dieselbe Form</strong> und endet fast immer auf <strong>-r</strong>. <em>Jag bor, du bor, han bor, vi bor, de bor</em>, keine Endungen wie bei „ich wohne, du wohnst, er wohnt“.',
+body:`<h3>Personalpronomen</h3><div class="scroll"><table><tr><th>Deutsch</th><th>Schwedisch</th><th>Hinweis</th></tr>
+<tr><td>ich</td><td>jag</td><td>gesprochen meist „ja“</td></tr><tr><td>du</td><td>du</td><td>auch zu Fremden und Vorgesetzten üblich</td></tr>
+<tr><td>er / sie</td><td>han / hon</td><td>nur für Personen</td></tr><tr><td>er / sie / es (Sache)</td><td>den / det</td><td><em>den</em> für en-Wörter, <em>det</em> für ett-Wörter</td></tr>
+<tr><td>wir</td><td>vi</td><td></td></tr><tr><td>ihr</td><td>ni</td><td></td></tr><tr><td>sie (Plural)</td><td>de</td><td>gesprochen „dom“</td></tr></table></div>
+<h3>Die vier Verbgruppen</h3><p>Der Infinitiv steht mit <em>att</em> („zu“): <em>att arbeta</em> = arbeiten. Das Präsens bildest du aus dem Infinitiv:</p>
+<div class="scroll"><table><tr><th>Gruppe</th><th>Regel</th><th>Infinitiv</th><th>Präsens</th></tr>
+<tr><td>1</td><td>Infinitiv auf -a → + r</td><td>att arbeta, att prata</td><td>arbetar, pratar</td></tr>
+<tr><td>2</td><td>-a fällt weg → -er</td><td>att läsa, att heta, att köpa</td><td>läser, heter, köper</td></tr>
+<tr><td>3</td><td>kurze Verben auf Vokal → + r</td><td>att bo, att tro</td><td>bor, tror</td></tr>
+<tr><td>4</td><td>unregelmäßig, auswendig lernen</td><td>att vara, att ha, att göra, att gå, att se</td><td><b>är, har, gör, går, ser</b></td></tr></table></div>
+<div class="box">Welche Gruppe ein Verb hat, steht in Rivstart in der Wortliste, z. B. <em>arbeta (1)</em>. Im Zweifel: Präsens immer mitlernen.</div>`,
+ex:[['Jag heter Lutz.','Ich heiße Lutz.'],['Jag bor i Buchholz.','Ich wohne in Buchholz.'],['Jag arbetar med IT.','Ich arbeite in der IT.'],['Vi har ett hus i Sverige.','Wir haben ein Haus in Schweden.'],['Hon pratar svenska och tyska.','Sie spricht Schwedisch und Deutsch.']],
+tasks:[
+{t:'A. Setze das passende Pronomen ein.',it:[[B+' heter Anna. (sie)','hon'],[B+' bor i Hamburg. (wir)','vi'],['Var bor '+B+'? (ihr)','ni'],[B+' är från Tyskland. (ich)','jag'],[B+' pratar svenska. (sie, Plural)','de']]},
+{t:'B. Setze das Verb ins Präsens.',it:[['Jag '+B+' (att arbeta) på ett kontor.','arbetar'],['Hon '+B+' (att läsa) en bok.','läser'],['Vi '+B+' (att bo) i ett hus.','bor'],['Du '+B+' (att vara) trött.','är'],['De '+B+' (att ha) en båt.','har'],['Han '+B+' (att köpa) kaffe.','köper'],['Ni '+B+' (att gå) till jobbet.','går'],['Jag '+B+' (att prata) lite svenska.','pratar'],['Vad '+B+' du? (att göra)','gör'],['Vi '+B+' (att heta) Krause.','heter']]},
+{t:'C. Übersetze ins Schwedische.',long:1,it:[['Ich heiße … und wohne in Buchholz.',/^jag heter \S+( \S+)? och bor i buchholz$/,'Jag heter Lutz och bor i Buchholz.'],['Sie (Singular, weiblich) arbeitet in Hamburg.',['Hon arbetar i Hamburg.','Hon jobbar i Hamburg.']],['Wir haben ein Haus in Schweden.','Vi har ett hus i Sverige.'],['Er spricht Deutsch und ein bisschen Schwedisch.',['Han pratar tyska och lite svenska.','Han talar tyska och lite svenska.']],['Was machst du?','Vad gör du?']]}
+]},
+{id:2,t:'en/ett & bestimmt',h:'Modul 2 – Substantive: en/ett, unbestimmt und bestimmt',
+lead:'Schwedisch hat nur zwei Geschlechter: <strong>en-Wörter</strong> (etwa 75 %) und <strong>ett-Wörter</strong>. Der bestimmte Artikel wird <strong>hinten angehängt</strong>: <em>en bil</em> (ein Auto) → <em>bilen</em> (das Auto).',
+body:`<h3>Die Regel in einer Tabelle</h3><div class="scroll"><table><tr><th></th><th>unbestimmt</th><th>bestimmt</th><th>Endung</th></tr>
+<tr><td>en-Wort, Konsonant am Ende</td><td>en bil</td><td>bil<b>en</b></td><td>-en</td></tr><tr><td>en-Wort, Vokal am Ende</td><td>en flicka</td><td>flicka<b>n</b></td><td>-n</td></tr>
+<tr><td>ett-Wort, Konsonant am Ende</td><td>ett hus</td><td>hus<b>et</b></td><td>-et</td></tr><tr><td>ett-Wort, Vokal am Ende</td><td>ett äpple</td><td>äpple<b>t</b></td><td>-t</td></tr></table></div>
+<div class="box">Merksatz: <strong>en → -(e)n, ett → -(e)t.</strong> Das Geschlecht deckt sich nicht mit dem Deutschen (<em>ett hus</em> = das Haus, aber <em>en bok</em> = das Buch). Deshalb immer mit Artikel lernen.</div>
+<h3>den oder det?</h3><p>Wer eine Sache wieder aufgreift, nimmt <em>den</em> für en-Wörter und <em>det</em> für ett-Wörter: <em>Var är bilen? – <b>Den</b> står ute.</em> · <em>Var är huset? – <b>Det</b> ligger i Hagfors.</em></p>`,
+ex:[['Jag har en båt. Båten är gammal.','Ich habe ein Boot. Das Boot ist alt.'],['Vi har ett hus. Huset ligger vid en sjö.','Wir haben ein Haus. Das Haus liegt an einem See.'],['Hon läser en bok. Boken är bra.','Sie liest ein Buch. Das Buch ist gut.']],
+tasks:[
+{t:'A. en oder ett?',it:[[B+' hus','ett'],[B+' bil','en'],[B+' bok','en'],[B+' barn','ett'],[B+' stad','en'],[B+' land','ett'],[B+' lägenhet','en'],[B+' rum','ett'],[B+' bord','ett'],[B+' båt','en']]},
+{t:'B. Bilde die bestimmte Form.',it:[['en bil → '+B,'bilen'],['ett hus → '+B,'huset'],['en flicka → '+B,'flickan'],['ett äpple → '+B,'äpplet'],['en stol → '+B,'stolen'],['ett bord → '+B,'bordet'],['en lampa → '+B,'lampan'],['ett rum → '+B,'rummet','rummet (Doppel-m nach kurzem Vokal)']]},
+{t:'C. den oder det?',it:[['Var är boken? – '+B+' ligger på bordet.','den'],['Var är barnet? – '+B+' är i skolan.','det'],['Hur är lägenheten? – '+B+' är stor.','den'],['Var är äpplet? – '+B+' ligger i köket.','det']]},
+{t:'D. Übersetze.',long:1,it:[['Ich habe ein Auto. Das Auto ist neu.','Jag har en bil. Bilen är ny.'],['Wir haben ein Haus. Das Haus liegt in Schweden.','Vi har ett hus. Huset ligger i Sverige.'],['Die Lampe ist im Zimmer.',['Lampan är i rummet.','Lampan finns i rummet.']]]}
+]},
+{id:3,t:'Plural',h:'Modul 3 – Plural der Substantive',
+lead:'Schwedisch hat fünf Pluralendungen, aber sie folgen klaren Faustregeln. Wer <strong>en/ett und die Endung des Wortes</strong> kennt, trifft den Plural meistens.',
+body:`<h3>Die fünf Pluralgruppen</h3><div class="scroll"><table><tr><th>Gruppe</th><th>Faustregel</th><th>Singular</th><th>Plural</th><th>Plural bestimmt</th></tr>
+<tr><td>-or</td><td>en-Wörter auf -a</td><td>en flicka, en lampa</td><td>flickor, lampor</td><td>flickorna</td></tr>
+<tr><td>-ar</td><td>viele einsilbige en-Wörter, en-Wörter auf -e</td><td>en bil, en båt, en pojke</td><td>bilar, båtar, pojkar</td><td>bilarna</td></tr>
+<tr><td>-er</td><td>en-Wörter mit Betonung hinten, Fremdwörter</td><td>en lägenhet, en telefon</td><td>lägenheter, telefoner</td><td>lägenheterna</td></tr>
+<tr><td>-n</td><td>ett-Wörter auf Vokal</td><td>ett äpple, ett möte</td><td>äpplen, möten</td><td>äpplena</td></tr>
+<tr><td>keine Endung</td><td>ett-Wörter auf Konsonant, en-Wörter auf -are</td><td>ett hus, ett barn, en lärare</td><td>hus, barn, lärare</td><td>husen, barnen, lärarna</td></tr></table></div>
+<div class="box">Bestimmter Plural: nach <strong>-or/-ar/-er</strong> kommt <strong>-na</strong>, nach <strong>-n</strong> nur <strong>-a</strong>, ett-Wörter ohne Pluralendung bekommen <strong>-en</strong>.</div>
+<h3>Unregelmäßig (auswendig lernen)</h3><div class="scroll"><table><tr><th>Singular</th><th>Plural</th><th>Deutsch</th></tr>
+<tr><td>en man</td><td>män</td><td>Mann – Männer</td></tr><tr><td>en bok</td><td>böcker</td><td>Buch – Bücher</td></tr><tr><td>en stad</td><td>städer</td><td>Stadt – Städte</td></tr><tr><td>en hand</td><td>händer</td><td>Hand – Hände</td></tr><tr><td>ett öga</td><td>ögon</td><td>Auge – Augen</td></tr></table></div>`,
+ex:[['Vi har två bilar.','Wir haben zwei Autos.'],['Barnen bor i Hamburg.','Die Kinder wohnen in Hamburg.'],['Jag köper tre äpplen.','Ich kaufe drei Äpfel.'],['Lamporna är nya.','Die Lampen sind neu.']],
+tasks:[
+{t:'A. Bilde den unbestimmten Plural.',it:[['en flicka → två '+B,'flickor'],['en bil → två '+B,'bilar'],['en lägenhet → två '+B,'lägenheter'],['ett äpple → två '+B,'äpplen'],['ett hus → två '+B,'hus'],['en båt → två '+B,'båtar'],['ett barn → två '+B,'barn'],['en lampa → två '+B,'lampor'],['en telefon → två '+B,'telefoner'],['en bok → två '+B,'böcker']]},
+{t:'B. Bilde den bestimmten Plural.',it:[['flickor → '+B,'flickorna'],['bilar → '+B,'bilarna'],['lägenheter → '+B,'lägenheterna'],['äpplen → '+B,'äpplena'],['hus → '+B,'husen'],['barn → '+B,'barnen']]},
+{t:'C. Ergänze mit der richtigen Form.',it:[['Jag har tre '+B+'. (en båt)','båtar'],[B+' är i skolan. (die Kinder – barn)','barnen'],['Hon köper fem '+B+'. (ett äpple)','äpplen'],[B+' i huset är gamla. (die Lampen – lampa)','lamporna'],['Vi har två '+B+' i Sverige. (ett rum)','rum']]}
+]},
+{id:4,t:'Wortstellung',h:'Modul 4 – Wortstellung: V2-Regel, Fragen, Verneinung',
+lead:'Im Aussagesatz steht das Verb <strong>immer an zweiter Stelle</strong>, genau wie im Deutschen. Der wichtigste Unterschied ist die Stellung von <em>inte</em> (nicht).',
+body:`<h3>1. V2: Das Verb steht an Position 2</h3><div class="scroll"><table><tr><th>Position 1</th><th>Verb</th><th>Subjekt</th><th>Rest</th></tr>
+<tr><td>Jag</td><td><b>arbetar</b></td><td>–</td><td>i Hamburg.</td></tr><tr><td>Idag</td><td><b>arbetar</b></td><td>jag</td><td>i Hamburg.</td></tr>
+<tr><td>På sommaren</td><td><b>bor</b></td><td>vi</td><td>i Sverige.</td></tr><tr><td>I Hagfors</td><td><b>har</b></td><td>vi</td><td>ett hus.</td></tr></table></div>
+<p>Steht etwas anderes als das Subjekt vorne, rückt das Subjekt hinter das Verb, wie im Deutschen: „Im Sommer wohnen wir in Schweden.“</p>
+<h3>2. Fragen</h3><p><b>Ja/Nein-Frage:</b> Verb vorne. <em>Bor du i Buchholz? – Ja, det gör jag. / Nej, det gör jag inte.</em><br><b>W-Frage:</b> Fragewort + Verb + Subjekt. <em>Var bor du?</em></p>
+<div class="scroll"><table><tr><th>Fragewort</th><th>Deutsch</th><th>Fragewort</th><th>Deutsch</th></tr>
+<tr><td>vad</td><td>was</td><td>vem</td><td>wer</td></tr><tr><td>var</td><td>wo</td><td>när</td><td>wann</td></tr><tr><td>vart</td><td>wohin</td><td>hur</td><td>wie</td></tr>
+<tr><td>varifrån</td><td>woher</td><td>varför</td><td>warum</td></tr><tr><td>hur mycket</td><td>wie viel</td><td>hur många</td><td>wie viele</td></tr></table></div>
+<h3>3. Verneinung mit inte</h3><div class="box"><em>Inte</em> steht im Hauptsatz <strong>direkt nach dem Verb</strong> (bzw. nach Verb + Subjekt). Unterschied zum Deutschen: <em>Jag köper <b>inte</b> bilen</em> – „Ich kaufe das Auto <b>nicht</b>.“ Mit Modalverb: <em>Jag kan <b>inte</b> simma.</em></div>`,
+ex:[['Idag arbetar jag inte.','Heute arbeite ich nicht.'],['På sommaren bor vi i Sverige.','Im Sommer wohnen wir in Schweden.'],['Var bor du?','Wo wohnst du?'],['Vart åker du?','Wohin fährst du?']],
+tasks:[
+{t:'A. Bilde einen Aussagesatz (Subjekt vorne).',long:1,it:[['bor / i Buchholz / jag','Jag bor i Buchholz.'],['svenska / pratar / hon','Hon pratar svenska.'],['vi / ett hus / har / i Sverige','Vi har ett hus i Sverige.'],['arbetar / han / på ett kontor','Han arbetar på ett kontor.']]},
+{t:'B. Beginne mit dem vorgegebenen Wort und stelle um.',long:1,it:[['Jag arbetar i Hamburg idag. → Idag …','Idag arbetar jag i Hamburg.'],['Vi bor i Sverige på sommaren. → På sommaren …','På sommaren bor vi i Sverige.'],['Hon läser en bok nu. → Nu …','Nu läser hon en bok.'],['De har en båt i Hagfors. → I Hagfors …','I Hagfors har de en båt.']]},
+{t:'C. Bilde eine Frage.',long:1,it:[['Du bor i Hamburg. → Ja/Nein-Frage','Bor du i Hamburg?'],['Hon heter Maria. → Wie heißt sie?','Vad heter hon?'],['Ni kommer från Tyskland. → Woher?',['Varifrån kommer ni?','Var kommer ni från?']],['Han arbetar på kvällen. → Wann?','När arbetar han?'],['Du åker till Sverige. → Wohin?','Vart åker du?']]},
+{t:'D. Verneine mit inte.',long:1,it:[['Jag pratar ryska.','Jag pratar inte ryska.'],['Vi har en hund.',['Vi har inte någon hund.','Vi har ingen hund.','Vi har inte en hund.'],'Vi har inte någon hund. (natürlicher: Vi har ingen hund.)'],['Idag arbetar hon.','Idag arbetar hon inte.'],['Han köper huset.','Han köper inte huset.'],['På måndag åker vi till Sverige.','På måndag åker vi inte till Sverige.']]}
+]},
+{id:5,t:'Adjektive',h:'Modul 5 – Adjektive',
+lead:'Das Adjektiv richtet sich nach dem Substantiv: <strong>en-Wort = Grundform, ett-Wort = + t, Plural = + a</strong>. Das gilt auch nach <em>är</em>, anders als im Deutschen („das Haus ist groß“).',
+body:`<h3>Unbestimmt und nach är</h3><div class="scroll"><table><tr><th></th><th>vor dem Substantiv</th><th>nach är</th></tr>
+<tr><td>en-Wort</td><td>en <b>stor</b> bil</td><td>bilen är <b>stor</b></td></tr><tr><td>ett-Wort</td><td>ett <b>stort</b> hus</td><td>huset är <b>stort</b></td></tr><tr><td>Plural</td><td><b>stora</b> bilar</td><td>bilarna är <b>stora</b></td></tr></table></div>
+<h3>Bestimmt: immer -a</h3><p>Vor dem bestimmten Substantiv steht <em>den / det / de</em>, das Adjektiv endet <b>immer auf -a</b>, das Substantiv behält seine Endung: <em>den stora bilen · det stora huset · de stora bilarna</em>.</p>
+<h3>Häufige Besonderheiten</h3><div class="scroll"><table><tr><th>en</th><th>ett</th><th>Plural / bestimmt</th><th>Hinweis</th></tr>
+<tr><td>ny</td><td>nytt</td><td>nya</td><td>Vokal am Ende → -tt</td></tr><tr><td>svart</td><td>svart</td><td>svarta</td><td>Konsonant + t bleibt (aber vit → vitt)</td></tr>
+<tr><td>röd</td><td>rött</td><td>röda</td><td>d + t wird tt</td></tr><tr><td>gammal</td><td>gammalt</td><td>gamla</td><td>Plural verliert ein a</td></tr>
+<tr><td>liten</td><td>litet</td><td>små / lilla</td><td><em>den lilla bilen</em>, aber <em>små bilar</em></td></tr><tr><td>bra</td><td>bra</td><td>bra</td><td>ändert sich nie</td></tr></table></div>`,
+ex:[['Vi har ett gammalt hus i Sverige.','Wir haben ein altes Haus in Schweden.'],['Båten är tung.','Das Boot ist schwer.'],['Den nya motorn är lätt.','Der neue Motor ist leicht.'],['Barnen är små.','Die Kinder sind klein.']],
+tasks:[
+{t:'A. Setze das Adjektiv in der richtigen Form ein.',it:[['en '+B+' bil (ny)','ny'],['ett '+B+' hus (stor)','stort'],['två '+B+' båtar (gammal)','gamla'],['ett '+B+' rum (liten)','litet'],['en '+B+' dag (bra)','bra'],['ett '+B+' äpple (grön)','grönt']]},
+{t:'B. Ergänze nach är.',it:[['Huset är '+B+'. (vit)','vitt'],['Bilarna är '+B+'. (dyr)','dyra'],['Lägenheten är '+B+'. (billig)','billig'],['Rummet är '+B+'. (kall)','kallt'],['Barnen är '+B+'. (glad)','glada']]},
+{t:'C. Bilde die bestimmte Form mit Adjektiv.',long:1,it:[['en stor bil →','den stora bilen'],['ett gammalt hus →','det gamla huset'],['nya lampor →','de nya lamporna'],['en liten båt →','den lilla båten']]},
+{t:'D. Übersetze.',long:1,it:[['Wir haben ein kleines Haus. Das Haus ist rot.','Vi har ett litet hus. Huset är rött.'],['Das alte Boot ist schwer.','Den gamla båten är tung.'],['Die neuen Lampen sind teuer.','De nya lamporna är dyra.']]}
+]},
+{id:6,t:'Modalverben & Possessiv',h:'Modul 6 – Modalverben, Zukunft und Possessivpronomen',
+lead:'Nach einem Modalverb steht der Infinitiv <strong>ohne att</strong>: <em>Jag vill åka till Sverige.</em> Nach einem Possessivpronomen steht das Substantiv <strong>unbestimmt</strong>: <em>min bil</em>, nie <em>min bilen</em>.',
+body:`<h3>Modalverben</h3><div class="scroll"><table><tr><th>Schwedisch</th><th>Deutsch</th><th>Beispiel</th></tr>
+<tr><td>vill</td><td>will, möchte</td><td><em>Jag vill lära mig svenska.</em></td></tr><tr><td>kan</td><td>kann</td><td><em>Hon kan prata svenska.</em></td></tr>
+<tr><td>ska</td><td>werde (Plan)</td><td><em>Vi ska åka till Hagfors.</em></td></tr><tr><td>måste</td><td>muss</td><td><em>Jag måste arbeta idag.</em></td></tr><tr><td>får</td><td>darf</td><td><em>Får jag fråga?</em></td></tr></table></div>
+<div class="box"><em>måste inte</em> = „muss nicht“, <em>får inte</em> = „darf nicht“. Das zweite Verb steht nicht am Satzende: <em>Jag vill åka till Sverige</em> – Ich will nach Schweden fahren.</div>
+<h3>Zukunft ausdrücken</h3><p><b>Präsens + Zeitangabe:</b> <em>Imorgon åker vi till Sverige.</em><br><b>ska + Infinitiv</b> für Pläne: <em>Jag ska köpa en ny motor.</em><br><b>kommer att + Infinitiv</b> für Vorhersagen: <em>Det kommer att regna.</em></p>
+<h3>Possessivpronomen</h3><div class="scroll"><table><tr><th></th><th>en-Wort</th><th>ett-Wort</th><th>Plural</th></tr>
+<tr><td>mein</td><td>min bil</td><td>mitt hus</td><td>mina barn</td></tr><tr><td>dein</td><td>din bil</td><td>ditt hus</td><td>dina barn</td></tr>
+<tr><td>sein / ihr</td><td>hans / hennes bil</td><td>hans / hennes hus</td><td>hans / hennes barn</td></tr><tr><td>unser</td><td>vår bil</td><td>vårt hus</td><td>våra barn</td></tr>
+<tr><td>euer</td><td>er bil</td><td>ert hus</td><td>era barn</td></tr><tr><td>ihr (Plural)</td><td>deras bil</td><td>deras hus</td><td>deras barn</td></tr></table></div>
+<p><em>Hans, hennes, deras</em> ändern sich nie. <em>Sin/sitt/sina</em> kommt später in Rivstart.</p>`,
+ex:[['Min fru och jag ska åka till Sverige i sommar.','Meine Frau und ich fahren diesen Sommer nach Schweden.'],['Vårt hus ligger i Hagfors.','Unser Haus liegt in Hagfors.'],['Jag måste köpa en ny motor till min båt.','Ich muss einen neuen Motor für mein Boot kaufen.'],['Kan du prata långsamt?','Kannst du langsam sprechen?']],
+tasks:[
+{t:'A. Ergänze das Modalverb (vill, kan, ska, måste, får).',it:[['Jag '+B+' prata lite svenska. (kann)','kan'],['Vi '+B+' åka till Sverige i juli. (Plan)','ska'],['Du '+B+' inte röka här. (darf)','får'],['Hon '+B+' arbeta idag. (muss)','måste'],[B+' du dricka kaffe? (möchtest)','vill']]},
+{t:'B. Schreibe den Satz richtig ab (ist er schon richtig, schreibe ihn unverändert).',long:1,it:[['Jag vill att åka till Stockholm.','Jag vill åka till Stockholm.'],['Min bilen är gammal.','Min bil är gammal.'],['Vi ska köpa en båt.',['Vi ska köpa en båt.','richtig']],['Mitt hus ligger i Buchholz.',['Mitt hus ligger i Buchholz.','richtig']],['Hon kan inte simma.',['Hon kan inte simma.','richtig']],['Vår hus är stort.','Vårt hus är stort.']]},
+{t:'C. Possessivpronomen in der richtigen Form.',it:[[B+' hus (mein)','mitt'],[B+' barn, Plural (unser)','våra'],[B+' bil (dein)','din'],[B+' lägenhet (ihr, Plural)','deras'],[B+' båt (sein)','hans'],[B+' rum (euer)','ert']]},
+{t:'D. Schreibe 5 Sätze über deine Pläne für den nächsten Sommer (mit ska, vill oder måste).',free:1,ex:'Vi ska åka till Hagfors i juli. Jag vill fiska på sjön. Jag måste köpa en ny motor till båten.'}
+]}];
+const PLAN=[[1,'Modul 1','Pronomen, Präsens','Sich vorstellen: Name, Wohnort, Beruf, Sprachen'],[2,'Modul 2','en/ett, bestimmt','20 Substantive mit en/ett und bestimmter Form'],[3,'Modul 3','Plural','Einkäufe und Familie im Plural beschreiben'],[4,'Modul 4','Wortstellung, Fragen, inte','Fragen stellen und verneinen ohne Nachdenken'],[5,'–','Wiederholung 1–4','Alle Übungen nochmals, ohne Lösung'],[6,'Modul 5','Adjektive','Dinge und Personen beschreiben'],[7,'Modul 6','Modalverben, Possessiv','Über Pläne und Familie sprechen'],[8,'–','Gesamtwiederholung','10 Sätze über dich selbst schreiben']];
+
+const KEY='svenska-a1-v1';
+let S={done:{},val:{},free:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={done:r.done||{},val:r.val||{},free:r.free||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[.,!?;:"„“”…()–\-]/g,' ').replace(/\s+/g,' ').trim();
+const accepts=(it,v)=>{const a=it[1],n=norm(v);if(!n)return false;if(a instanceof RegExp)return a.test(n);return (Array.isArray(a)?a:[a]).some(x=>norm(x)===n)};
+const shown=it=>it[2]||(Array.isArray(it[1])?it[1][0]:it[1]);
+const all=[];M.forEach(m=>m.tasks.forEach((t,ti)=>{if(!t.free)t.it.forEach((it,ii)=>all.push({m,t,it,k:m.id+'-'+ti+'-'+ii}))}));
+
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^sv/i.test(x.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';u.rate=.85;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const head=()=>{const n=all.filter(x=>S.done[x.k]).length;$('pct').textContent=Math.round(n/all.length*100)+' %';$('cnt').textContent=n+' von '+all.length+' Aufgaben gelöst';
+ $('grid').innerHTML=M.map(m=>{const its=all.filter(x=>x.m===m);return '<div class="grow"><button data-go="modul-'+m.id+'">Modul '+m.id+'</button><div class="cells">'+its.map(x=>'<span class="cell'+(S.done[x.k]?' on':'')+'"></span>').join('')+'</div></div>'}).join('')};
+const tabs=[['start','Übersicht']].concat(M.map(m=>['modul-'+m.id,m.id+' · '+m.t])).concat([['training','Mischtraining']]);
+const nav=cur=>{$('tabs').innerHTML=tabs.map(([h,l])=>'<a href="#'+h+'"'+(h===cur?' aria-current="page"':'')+'>'+esc(l)+'</a>').join('');const a=$('tabs').querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})};
+
+const vStart=()=>'<h2>Dein Lernplan</h2><p class="lead">Sechs Grammatik-Module in 8 Wochen. Die drei typischen Stolpersteine auf A1 sind <strong>en/ett</strong>, die <strong>angehängte Endung</strong> für „der/die/das“ und die <strong>Wortstellung</strong>; dafür sind Modul 2 bis 4 da.</p>'+
+'<h3>8-Wochen-Plan</h3><div class="scroll"><table class="plan"><tr><th>Woche</th><th>Modul</th><th>Schwerpunkt</th><th>Ziel</th></tr>'+PLAN.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1].startsWith('Modul')?'<a href="#modul-'+r[1].slice(6)+'">'+r[1]+'</a>':r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table></div>'+
+'<h3>Tägliche Routine, 25 Minuten</h3><ol class="lead"><li><b>5 Min.</b> Mustersätze des Moduls anhören und laut nachsprechen.</li><li><b>10 Min.</b> Eine Übung des Moduls lösen.</li><li><b>5 Min.</b> Prüfen, Fehler verbessern, richtigen Satz einmal abschreiben.</li><li><b>5 Min.</b> Mischtraining oder drei eigene Sätze zur Regel.</li></ol>'+
+'<div class="box">Substantive immer mit Artikel lernen (<em>en bil</em>, <em>ett hus</em>), nie das nackte Wort. Das erspart später die Hälfte der Grammatik-Fehler.</div>'+
+'<div class="acts"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#modul-1">Mit Modul 1 beginnen</a><button class="btn ghost" id="wipe">Fortschritt zurücksetzen</button><span class="res" id="wipemsg"></span></div>';
+
+const qHtml=(m,ti,t,it,ii)=>{const k=m.id+'-'+ti+'-'+ii,v=S.val[k]||'',cls=(t.long?'long ':'')+(S.done[k]?'ok':'');
+ const inp='<input id="i-'+k+'" data-k="'+k+'" class="'+cls+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">';
+ const p=it[0];let body;
+ if(!t.long&&p.includes(B)){const [a,b]=p.split(B);body=(a?'<span>'+esc(a)+'</span>':'')+inp+(b?'<span>'+esc(b)+'</span>':'')}
+ else body='<span style="flex-basis:100%">'+esc(p)+'</span>'+inp;
+ return '<li><div class="q">'+body+'<span class="sol" id="s-'+k+'"></span></div></li>'};
+const vMod=m=>'<h2>'+esc(m.h)+'</h2><p class="lead">'+m.lead+'</p>'+m.body+
+ '<h3>Mustersätze zum Anhören</h3><ul class="ex">'+m.ex.map(e=>'<li><button class="say" data-say="'+esc(e[0])+'" aria-label="Vorlesen">'+SPK+'</button><div><span class="sv">'+esc(e[0])+'</span><br><span class="de">'+esc(e[1])+'</span></div></li>').join('')+'</ul>'+
+ '<h3>Übungen</h3>'+m.tasks.map((t,ti)=>t.free?
+ '<div class="task"><h4>'+esc(t.t)+'</h4><textarea id="f-'+m.id+'" data-f="'+m.id+'" aria-label="Freier Text">'+esc(S.free[m.id]||'')+'</textarea><details style="margin-top:10px"><summary>Beispiellösung</summary><p><em>'+esc(t.ex)+'</em></p></details></div>':
+ '<div class="task" id="t-'+m.id+'-'+ti+'"><h4>'+esc(t.t)+'</h4><ol>'+t.it.map((it,ii)=>qHtml(m,ti,t,it,ii)).join('')+'</ol><div class="acts"><button class="btn" data-chk="'+m.id+'-'+ti+'">Prüfen</button><button class="btn ghost" data-sol="'+m.id+'-'+ti+'">Lösung zeigen</button><button class="btn ghost" data-clr="'+m.id+'-'+ti+'">Leeren</button><span class="res" id="r-'+m.id+'-'+ti+'"></span></div></div>').join('')+
+ (m.id<6?'<div class="acts"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#modul-'+(m.id+1)+'">Weiter zu Modul '+(m.id+1)+'</a></div>':'<div class="acts"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#training">Zum Mischtraining</a></div>');
+
+let D={i:null,n:0,r:0,only:'all',st:0};
+const vTrain=()=>'<h2>Mischtraining</h2><p class="lead">Zufällige Aufgaben aus allen Modulen, eine nach der anderen. Mit Enter prüfen, nochmal Enter für die nächste.</p>'+
+ '<div class="acts" style="margin-top:0"><label for="only" style="font-weight:600">Auswahl</label><select id="only" style="font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"><option value="all">Alle Module</option><option value="open">Nur noch nicht gelöste</option>'+M.map(m=>'<option value="'+m.id+'">Modul '+m.id+' · '+esc(m.t)+'</option>').join('')+'</select></div>'+
+ '<div class="drill"><div class="hd"><span id="dmod"></span><span id="dsc"></span></div><div class="bd"><div class="ins" id="dins"></div><div class="qq" id="dq"></div><input id="din" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort"><div class="fb" id="dfb"></div><div class="acts"><button class="btn" id="dgo">Prüfen</button><button class="btn ghost" id="dskip">Überspringen</button></div></div></div>';
+const pool=()=>D.only==='all'?all:D.only==='open'?all.filter(x=>!S.done[x.k]):all.filter(x=>String(x.m.id)===D.only);
+const next=()=>{const p=pool();D.st=0;$('dfb').textContent='';$('dfb').className='fb';$('din').value='';$('dgo').textContent='Prüfen';
+ if(!p.length){$('dmod').textContent='';$('dins').textContent='';$('dq').textContent='Alles gelöst. Stark!';$('din').disabled=true;return}
+ $('din').disabled=false;let c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&c===D.i);D.i=c;
+ $('dmod').textContent='Modul '+c.m.id+' · '+c.m.t;$('dsc').textContent=D.r+' von '+D.n+' richtig';$('dins').textContent=c.t.t;$('dq').textContent=c.it[0];$('din').focus()};
+const dcheck=()=>{if(!D.i)return;if(D.st){next();return}const ok=accepts(D.i.it,$('din').value);D.n++;if(ok){D.r++;S.done[D.i.k]=true;save();head()}
+ $('dfb').className='fb '+(ok?'ok':'bad');$('dfb').textContent=ok?'Richtig!':'Lösung: '+shown(D.i.it);$('dsc').textContent=D.r+' von '+D.n+' richtig';D.st=1;$('dgo').textContent='Weiter'};
+
+const route=()=>{const h=(location.hash||'#start').slice(1);const m=M.find(x=>'modul-'+x.id===h);const cur=m?h:(h==='training'?'training':'start');
+ nav(cur);$('view').innerHTML=m?vMod(m):cur==='training'?vTrain():vStart();
+ if(cur==='training'){D={i:null,n:0,r:0,only:'all',st:0};next()}};
+
+const taskItems=id=>{const [mi,ti]=id.split('-').map(Number);const m=M.find(x=>x.id===mi);return m.tasks[ti].it.map((it,ii)=>({it,k:mi+'-'+ti+'-'+ii}))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say)say(b.dataset.say);
+ else if(b.dataset.go)location.hash=b.dataset.go;
+ else if(b.dataset.chk){const xs=taskItems(b.dataset.chk);let r=0;xs.forEach(({it,k})=>{const el=$('i-'+k),ok=accepts(it,el.value);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);if(ok){r++;S.done[k]=true}});save();head();$('r-'+b.dataset.chk).textContent=r+' von '+xs.length+' richtig'+(r===xs.length?' – perfekt!':'')}
+ else if(b.dataset.sol){taskItems(b.dataset.sol).forEach(({it,k})=>{$('s-'+k).textContent='→ '+shown(it)})}
+ else if(b.dataset.clr){taskItems(b.dataset.clr).forEach(({k})=>{const el=$('i-'+k);el.value='';el.className=el.className.replace(/\b(ok|bad)\b/g,'').trim();$('s-'+k).textContent='';delete S.val[k]});save();$('r-'+b.dataset.clr).textContent=''}
+ else if(b.id==='wipe'){if(b.dataset.armed){S={done:{},val:{},free:{}};save();head();$('wipemsg').textContent='Zurückgesetzt.';delete b.dataset.armed;b.textContent='Fortschritt zurücksetzen'}else{b.dataset.armed=1;b.textContent='Wirklich zurücksetzen?'}}
+ else if(b.id==='dgo')dcheck();
+ else if(b.id==='dskip'){D.st=0;next()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.val[t.dataset.k]=t.value;t.classList.remove('ok','bad');save()}else if(t.dataset.f){S.free[t.dataset.f]=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.id==='din'){e.preventDefault();dcheck()}else if(t.dataset.k){const task=t.closest('.task');const ins=[...task.querySelectorAll('input')];const i=ins.indexOf(t);if(i<ins.length-1)ins[i+1].focus();else task.querySelector('[data-chk]').click()}});
+document.addEventListener('change',e=>{if(e.target.id==='only'){D.only=e.target.value;D.i=null;next()}});
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySelector('nav.tabs').offsetTop})});
+head();route();
+}
+</script>
+</body>
+</html>
